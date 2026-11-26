@@ -1,0 +1,51 @@
+@gateway = http://localhost:5100
+@token = PEGA_TOKEN_COORDINADOR
+
+### Público 200
+GET {{gateway}}/gateway/observatorios
+
+### Login público 200
+POST {{gateway}}/gateway/auth/login
+Content-Type: application/json
+
+{"correo":"coordinador@observatorios.test","clave":"Visita123!"}
+
+### Sin token 401
+GET {{gateway}}/gateway/telescopios
+
+### Servicio 2 con token 200; con servicio detenido 502
+GET {{gateway}}/gateway/telescopios
+Authorization: Bearer {{token}}
+
+### 404
+GET {{gateway}}/gateway/observatorios/2147483647
+
+### Crear 201; cambia token por el de visitante para obtener 403
+POST {{gateway}}/gateway/observatorios
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{"nombre":"Observatorio demostración","ciudad":"Huancayo","capacidad":25,"activo":true}
+
+### Sustituye 999 por el id creado; eliminar 204
+DELETE {{gateway}}/gateway/observatorios/999
+Authorization: Bearer {{token}}
+
+### Actualizar 204; reemplaza 999 por id creado
+PUT {{gateway}}/gateway/observatorios/999
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{"nombre":"Observatorio demostración","ciudad":"Huancayo","capacidad":30,"activo":true}
+
+### Login Visitante para la prueba 403
+POST {{gateway}}/gateway/auth/login
+Content-Type: application/json
+
+{"correo":"visitante@observatorios.test","clave":"Visita123!"}
+
+### Registro público 201; cambia el correo si ya existe
+POST {{gateway}}/gateway/auth/registro
+Content-Type: application/json
+
+{"correo":"visitante-nuevo@example.com","clave":"Visita123!"}

@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="ObservatoriosApi.Api/ObservatoriosApi.Api.csproj" />
+  <Project Path="ObservatoriosApi.Datos/ObservatoriosApi.Datos.csproj" />
+  <Project Path="ObservatoriosApi.Entidades/ObservatoriosApi.Entidades.csproj" />
+  <Project Path="ObservatoriosApi.Negocio/ObservatoriosApi.Negocio.csproj" />
+  <Project Path="GatewayApi/GatewayApi.csproj" />
+  <Project Path="TelescopiosApi/TelescopiosApi.csproj" />
+</Solution>
