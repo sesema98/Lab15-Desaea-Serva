@@ -6,11 +6,11 @@
         "POST"
       ],
       "DownstreamPathTemplate": "/api/auth/{everything}",
-      "DownstreamScheme": "http",
+      "DownstreamScheme": "https",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5087
+          "Host": "lab15-observatorios-serva.onrender.com",
+          "Port": 443
         }
       ],
       "Priority": 1,
@@ -24,11 +24,11 @@
         "GET"
       ],
       "DownstreamPathTemplate": "/api/auth/perfil",
-      "DownstreamScheme": "http",
+      "DownstreamScheme": "https",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5087
+          "Host": "lab15-observatorios-serva.onrender.com",
+          "Port": 443
         }
       ],
       "Priority": 1,
@@ -47,11 +47,11 @@
         "GET"
       ],
       "DownstreamPathTemplate": "/api/observatorios{everything}",
-      "DownstreamScheme": "http",
+      "DownstreamScheme": "https",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5087
+          "Host": "lab15-observatorios-serva.onrender.com",
+          "Port": 443
         }
       ],
       "Priority": 1,
@@ -67,11 +67,11 @@
         "DELETE"
       ],
       "DownstreamPathTemplate": "/api/observatorios{everything}",
-      "DownstreamScheme": "http",
+      "DownstreamScheme": "https",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5087
+          "Host": "lab15-observatorios-serva.onrender.com",
+          "Port": 443
         }
       ],
       "Priority": 1,
@@ -93,11 +93,11 @@
         "DELETE"
       ],
       "DownstreamPathTemplate": "/api/reservasobservacion{everything}",
-      "DownstreamScheme": "http",
+      "DownstreamScheme": "https",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5087
+          "Host": "lab15-observatorios-serva.onrender.com",
+          "Port": 443
         }
       ],
       "Priority": 1,
@@ -116,11 +116,11 @@
         "GET"
       ],
       "DownstreamPathTemplate": "/api/observatorios/{id}/reservas",
-      "DownstreamScheme": "http",
+      "DownstreamScheme": "https",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5087
+          "Host": "lab15-observatorios-serva.onrender.com",
+          "Port": 443
         }
       ],
       "Priority": 10,
@@ -139,11 +139,11 @@
         "GET"
       ],
       "DownstreamPathTemplate": "/api/telescopios{everything}",
-      "DownstreamScheme": "http",
+      "DownstreamScheme": "https",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5056
+          "Host": "lab15-telescopios-serva.onrender.com",
+          "Port": 443
         }
       ],
       "Priority": 1,
@@ -158,6 +158,6 @@
     }
   ],
   "GlobalConfiguration": {
-    "BaseUrl": "http://localhost:5100"
+    "BaseUrl": "https://lab15-gateway-serva.onrender.com"
   }
 }

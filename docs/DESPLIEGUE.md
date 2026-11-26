@@ -24,7 +24,7 @@ Para el 502, identifica el PID de TelescopiosApi que muestra el script y ejecuta
 python3 scripts/pruebas.py --servicio2-detenido
 ```
 
-Reinicia el script completo para recuperar TelescopiosApi. Si ya generaste ocelot.json para la nube, restaura sus hosts a localhost, puertos 5087/5056, esquema http y BaseUrl http://localhost:5100 antes de probar localmente.
+Reinicia el script completo para recuperar TelescopiosApi. La configuración local está en GatewayApi/ocelot.Development.json y se carga al usar ASPNETCORE_ENVIRONMENT=Development. La configuración publicada permanece en ocelot.json con HTTPS y hosts públicos.
 
 ## Proveedores elegidos
 
