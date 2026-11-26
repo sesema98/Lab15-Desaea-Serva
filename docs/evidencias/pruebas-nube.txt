@@ -1,0 +1,28 @@
+Pruebas reales en nube — 26 de noviembre de 2026
+Comando:
+python3 -u scripts/pruebas.py --gateway https://lab15-gateway-serva.onrender.com --servicio2 https://lab15-telescopios-serva.onrender.com
+
+POST /auth/login: 200 (esperado 200)
+POST /auth/login: 200 (esperado 200)
+GET /observatorios: 200 (esperado 200)
+GET /observatorios/2147483647: 404 (esperado 404)
+GET /telescopios: 401 (esperado 401)
+GET /telescopios: 401 (esperado 401)
+GET /telescopios: 200 (esperado 200)
+GET /telescopios/1: 200 (esperado 200)
+GET /telescopios/2147483647: 404 (esperado 404)
+GET /auth/perfil: 200 (esperado 200)
+GET /reservasobservacion: 401 (esperado 401)
+GET /reservasobservacion: 200 (esperado 200)
+GET /observatorios/1/reservas: 403 (esperado 403)
+GET /api/telescopios: 401 (esperado 401)
+POST /observatorios: 401 (esperado 401)
+POST /observatorios: 403 (esperado 403)
+POST /observatorios: 201 (esperado 201)
+GET /observatorios/4: 200 (esperado 200)
+PUT /observatorios/4: 204 (esperado 204)
+DELETE /observatorios/4: 204 (esperado 204)
+POST /auth/registro: 201 (esperado 201)
+Pruebas completadas. Falta ejecutar el modo --servicio2-detenido para comprobar 502.
+
+Código de salida: 0

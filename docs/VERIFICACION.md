@@ -16,6 +16,18 @@ Actualizado el 26 de noviembre de 2026.
 - Se verificó el generador de configuración de nube: siete rutas, HTTPS, puerto 443 y BaseUrl. Se restauró la configuración local después de esa prueba.
 - No hay claves JWT ni cadenas de conexión en los appsettings revisados.
 
+## Verificación en la nube realizada el 26 de noviembre de 2026
+
+- Repositorio publicado en https://github.com/sesema98/Lab15-Desaea-Serva.
+- Base neondb creada en Neon Free; tablas Observatorios, Usuarios y ReservasObservacion.
+- Tres servicios Docker desplegados en Render Free. La misma clave JWT, emisor y audiencia están configurados en sus variables de entorno. La conexión de Neon solo está en ObservatoriosApi.
+- Gateway publicado con siete rutas HTTPS, hosts públicos y puerto 443. Configuración local conservada en ocelot.Development.json.
+- Gateway compilado después del ajuste: cero advertencias y cero errores.
+- Se ejecutó scripts/pruebas.py contra https://lab15-gateway-serva.onrender.com y https://lab15-telescopios-serva.onrender.com. Terminó con código de salida 0.
+- Pasaron login y registro, consultas de ambos servicios, perfil, acceso a reservas, validación de token inválido, autorización por rol y creación/actualización/eliminación de un observatorio temporal. Respuestas verificadas: 200, 201, 204, 401, 403 y 404.
+- Comprobación directa sin token en Telescopios: 401.
+- Captura real del despliegue del gateway: docs/evidencias/gateway-render.png.
+
 ## Pendiente
 
-Publicación en GitHub, base PostgreSQL en la nube, despliegue de los tres servicios, configuración de URLs públicas, pruebas y capturas en nube y video de sustentación.
+Demostración de caída 502 en nube, capturas detalladas de cada respuesta para el Word y video de sustentación. La prueba local de caída 502 ya pasó, según la terminal compartida por Sergio.

@@ -39,6 +39,15 @@ Fuentes oficiales consultadas el 25 de noviembre de 2026:
 - https://neon.com/docs/connect/connect-from-any-app
 - https://ocelot.readthedocs.io/en/25.0/features/authentication.html
 
+## Servicios publicados
+
+- Gateway: https://lab15-gateway-serva.onrender.com/gateway/observatorios
+- Observatorios: https://lab15-observatorios-serva.onrender.com/api/observatorios
+- Telescopios: https://lab15-telescopios-serva.onrender.com/api/telescopios (requiere token)
+- Hosting: Render Free, región Virginia. Base de datos: Neon Free, neondb.
+
+Las credenciales están únicamente en las variables de entorno de Render.
+
 ## 1 Subir el código
 
 Copia el contenido de esta carpeta a tu checkout del repositorio. El ZIP de GitHub no contiene historial ni ramas. Si creas un repositorio nuevo, ejecuta desde esta carpeta:
