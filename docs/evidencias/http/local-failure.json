@@ -1,0 +1,418 @@
+[
+  {
+    "name": "Login visitante",
+    "environment": "local",
+    "method": "POST",
+    "url": "http://localhost:5210/gateway/auth/login",
+    "status": 200,
+    "reason": "OK",
+    "expected": 200,
+    "milliseconds": 395,
+    "date": "2026-11-26T20:25:51-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "requestBody": {
+      "correo": "visitante@observatorios.test",
+      "clave": "[oculta]"
+    },
+    "responseHeaders": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Date": "Fri, 27 Nov 2026 01:25:51 GMT",
+      "Server": "Kestrel"
+    },
+    "responseBody": {
+      "token": "[oculto]",
+      "expira": "2026-11-27T02:25:51.748472Z"
+    }
+  },
+  {
+    "name": "Login coordinador",
+    "environment": "local",
+    "method": "POST",
+    "url": "http://localhost:5210/gateway/auth/login",
+    "status": 200,
+    "reason": "OK",
+    "expected": 200,
+    "milliseconds": 251,
+    "date": "2026-11-26T20:25:52-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "requestBody": {
+      "correo": "coordinador@observatorios.test",
+      "clave": "[oculta]"
+    },
+    "responseHeaders": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Date": "Fri, 27 Nov 2026 01:25:51 GMT",
+      "Server": "Kestrel"
+    },
+    "responseBody": {
+      "token": "[oculto]",
+      "expira": "2026-11-27T02:25:52.019356Z"
+    }
+  },
+  {
+    "name": "Consulta pública",
+    "environment": "local",
+    "method": "GET",
+    "url": "http://localhost:5210/gateway/observatorios",
+    "status": 200,
+    "reason": "OK",
+    "expected": 200,
+    "milliseconds": 60,
+    "date": "2026-11-26T20:25:52-05:00",
+    "requestHeaders": {
+      "Accept": "application/json"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Date": "Fri, 27 Nov 2026 01:25:51 GMT",
+      "Server": "Kestrel"
+    },
+    "responseBody": [
+      {
+        "id": 1,
+        "nombre": "Cielo Andino",
+        "ciudad": "Huaraz",
+        "capacidad": 35,
+        "activo": true
+      },
+      {
+        "id": 3,
+        "nombre": "Horizonte Amazónico",
+        "ciudad": "Tarapoto",
+        "capacidad": 20,
+        "activo": false
+      },
+      {
+        "id": 2,
+        "nombre": "Mirador del Sur",
+        "ciudad": "Arequipa",
+        "capacidad": 25,
+        "activo": true
+      }
+    ]
+  },
+  {
+    "name": "Catálogo con JWT",
+    "environment": "local",
+    "method": "GET",
+    "url": "http://localhost:5210/gateway/telescopios",
+    "status": 200,
+    "reason": "OK",
+    "expected": 200,
+    "milliseconds": 94,
+    "date": "2026-11-26T20:25:52-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Authorization": "Bearer [oculto; JWT obtenido por login]"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Date": "Fri, 27 Nov 2026 01:25:51 GMT",
+      "Server": "Kestrel"
+    },
+    "responseBody": [
+      {
+        "id": 1,
+        "nombre": "Andino 200",
+        "tipo": "Reflector",
+        "aperturaMilimetros": 200,
+        "ciudad": "Huaraz"
+      },
+      {
+        "id": 2,
+        "nombre": "Sur 150",
+        "tipo": "Refractor",
+        "aperturaMilimetros": 150,
+        "ciudad": "Arequipa"
+      },
+      {
+        "id": 3,
+        "nombre": "Amazónico 130",
+        "tipo": "Reflector",
+        "aperturaMilimetros": 130,
+        "ciudad": "Tarapoto"
+      }
+    ]
+  },
+  {
+    "name": "Detalle con el mismo JWT",
+    "environment": "local",
+    "method": "GET",
+    "url": "http://localhost:5210/gateway/telescopios/1",
+    "status": 200,
+    "reason": "OK",
+    "expected": 200,
+    "milliseconds": 4,
+    "date": "2026-11-26T20:25:52-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Authorization": "Bearer [oculto; JWT obtenido por login]"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Date": "Fri, 27 Nov 2026 01:25:51 GMT",
+      "Server": "Kestrel"
+    },
+    "responseBody": {
+      "id": 1,
+      "nombre": "Andino 200",
+      "tipo": "Reflector",
+      "aperturaMilimetros": 200,
+      "ciudad": "Huaraz"
+    }
+  },
+  {
+    "name": "Sin token",
+    "environment": "local",
+    "method": "GET",
+    "url": "http://localhost:5210/gateway/telescopios",
+    "status": 401,
+    "reason": "Unauthorized",
+    "expected": 401,
+    "milliseconds": 3,
+    "date": "2026-11-26T20:25:52-05:00",
+    "requestHeaders": {
+      "Accept": "application/json"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Content-Length": "0",
+      "Date": "Fri, 27 Nov 2026 01:25:52 GMT",
+      "Server": "Kestrel"
+    },
+    "responseBody": null
+  },
+  {
+    "name": "Protección directa del microservicio",
+    "environment": "local",
+    "method": "GET",
+    "url": "http://localhost:5256/api/telescopios",
+    "status": 401,
+    "reason": "Unauthorized",
+    "expected": 401,
+    "milliseconds": 3,
+    "date": "2026-11-26T20:25:52-05:00",
+    "requestHeaders": {
+      "Accept": "application/json"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Content-Length": "0",
+      "Date": "Fri, 27 Nov 2026 01:25:51 GMT",
+      "Server": "Kestrel",
+      "WWW-Authenticate": "Bearer"
+    },
+    "responseBody": null
+  },
+  {
+    "name": "Visitante sin permiso de escritura",
+    "environment": "local",
+    "method": "POST",
+    "url": "http://localhost:5210/gateway/observatorios",
+    "status": 403,
+    "reason": "Forbidden",
+    "expected": 403,
+    "milliseconds": 18,
+    "date": "2026-11-26T20:25:52-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer [oculto; JWT obtenido por login]"
+    },
+    "requestBody": {
+      "nombre": "Prueba capturas 1795742752",
+      "ciudad": "Huancayo",
+      "capacidad": 25,
+      "activo": true
+    },
+    "responseHeaders": {
+      "Content-Length": "0",
+      "Date": "Fri, 27 Nov 2026 01:25:51 GMT",
+      "Server": "Kestrel"
+    },
+    "responseBody": null
+  },
+  {
+    "name": "Recurso inexistente",
+    "environment": "local",
+    "method": "GET",
+    "url": "http://localhost:5210/gateway/observatorios/2147483647",
+    "status": 404,
+    "reason": "Not Found",
+    "expected": 404,
+    "milliseconds": 18,
+    "date": "2026-11-26T20:25:52-05:00",
+    "requestHeaders": {
+      "Accept": "application/json"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Content-Type": "application/problem+json; charset=utf-8",
+      "Date": "Fri, 27 Nov 2026 01:25:51 GMT",
+      "Server": "Kestrel"
+    },
+    "responseBody": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+      "title": "Not Found",
+      "status": 404,
+      "traceId": "00-0b7bb38af7dc65989117ffcc7ffa4549-4fd98c35ba71c5c0-00"
+    }
+  },
+  {
+    "name": "Creación como Coordinador",
+    "environment": "local",
+    "method": "POST",
+    "url": "http://localhost:5210/gateway/observatorios",
+    "status": 201,
+    "reason": "Created",
+    "expected": 201,
+    "milliseconds": 23,
+    "date": "2026-11-26T20:25:52-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer [oculto; JWT obtenido por login]"
+    },
+    "requestBody": {
+      "nombre": "Prueba capturas 1795742752",
+      "ciudad": "Huancayo",
+      "capacidad": 25,
+      "activo": true
+    },
+    "responseHeaders": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Date": "Fri, 27 Nov 2026 01:25:51 GMT",
+      "Server": "Kestrel",
+      "Location": "http://localhost:5287/api/Observatorios/4"
+    },
+    "responseBody": {
+      "id": 4,
+      "nombre": "Prueba capturas 1795742752",
+      "ciudad": "Huancayo",
+      "capacidad": 25,
+      "activo": true
+    }
+  },
+  {
+    "name": "Actualización como Coordinador",
+    "environment": "local",
+    "method": "PUT",
+    "url": "http://localhost:5210/gateway/observatorios/4",
+    "status": 204,
+    "reason": "No Content",
+    "expected": 204,
+    "milliseconds": 13,
+    "date": "2026-11-26T20:25:52-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer [oculto; JWT obtenido por login]"
+    },
+    "requestBody": {
+      "nombre": "Prueba capturas 1795742752",
+      "ciudad": "Huancayo",
+      "capacidad": 30,
+      "activo": true
+    },
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:25:51 GMT",
+      "Server": "Kestrel"
+    },
+    "responseBody": null
+  },
+  {
+    "name": "Eliminación del registro temporal",
+    "environment": "local",
+    "method": "DELETE",
+    "url": "http://localhost:5210/gateway/observatorios/4",
+    "status": 204,
+    "reason": "No Content",
+    "expected": 204,
+    "milliseconds": 12,
+    "date": "2026-11-26T20:25:52-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Authorization": "Bearer [oculto; JWT obtenido por login]"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:25:51 GMT",
+      "Server": "Kestrel"
+    },
+    "responseBody": null
+  },
+  {
+    "name": "Telescopios durante la caída",
+    "environment": "local",
+    "method": "GET",
+    "url": "http://localhost:5210/gateway/telescopios",
+    "status": 502,
+    "reason": "Bad Gateway",
+    "expected": 502,
+    "milliseconds": 10,
+    "date": "2026-11-26T20:26:19-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Authorization": "Bearer [oculto; JWT obtenido por login]"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Content-Length": "0",
+      "Date": "Fri, 27 Nov 2026 01:26:19 GMT",
+      "Server": "Kestrel"
+    },
+    "responseBody": null
+  },
+  {
+    "name": "Observatorios durante la caída",
+    "environment": "local",
+    "method": "GET",
+    "url": "http://localhost:5210/gateway/observatorios",
+    "status": 200,
+    "reason": "OK",
+    "expected": 200,
+    "milliseconds": 3,
+    "date": "2026-11-26T20:26:19-05:00",
+    "requestHeaders": {
+      "Accept": "application/json"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Date": "Fri, 27 Nov 2026 01:26:19 GMT",
+      "Server": "Kestrel"
+    },
+    "responseBody": [
+      {
+        "id": 1,
+        "nombre": "Cielo Andino",
+        "ciudad": "Huaraz",
+        "capacidad": 35,
+        "activo": true
+      },
+      {
+        "id": 3,
+        "nombre": "Horizonte Amazónico",
+        "ciudad": "Tarapoto",
+        "capacidad": 20,
+        "activo": false
+      },
+      {
+        "id": 2,
+        "nombre": "Mirador del Sur",
+        "ciudad": "Arequipa",
+        "capacidad": 25,
+        "activo": true
+      }
+    ]
+  }
+]

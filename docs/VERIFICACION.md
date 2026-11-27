@@ -28,6 +28,24 @@ Actualizado el 26 de noviembre de 2026.
 - Comprobación directa sin token en Telescopios: 401.
 - Captura real del despliegue del gateway: docs/evidencias/gateway-render.png.
 
+## Capturas del cliente HTTP y prueba de caída
+
+- Cliente propio en scripts/cliente_http.py: envía solicitudes reales con urllib, conserva códigos/cabeceras/cuerpos y oculta JWT y contraseñas en su interfaz. Las imágenes del Word son capturas del navegador, no paneles reconstruidos.
+- Sesión local aislada en puertos 5210 (gateway), 5287 (Observatorios) y 5256 (Telescopios), con una clave JWT temporal común. Los puertos habituales 5100/5087/5056 se conservan.
+- Verificadas 12 solicitudes normales por entorno: login por dos roles, consultas, creación, actualización, eliminación, 401 sin token, 403 por rol y 404. Acceso directo al servicio 2 sin token: 401.
+- Local: se detuvo solo el proceso hijo de Telescopios de esta sesión. Su ruta devolvió 502 y Observatorios continuó en 200. Después se reanudó.
+- Nube: se suspendió Telescopios en Render. El proveedor devolvió 503; DownstreamUnavailableHandler lo normaliza a 502 en el gateway y añade X-Lab15-Upstream-Status: 503. Observatorios continuó en 200. No se cambió el host a un dominio ficticio para esta prueba.
+- Gateway compilado con cero advertencias y cero errores. Commit 62e6a99 desplegado y verificado en Render. Telescopios se reactivó después de capturar la caída.
+
+## Reproducir el cliente de capturas
+
+```bash
+dotnet build ObservatoriosApi.slnx
+python3 scripts/cliente_http.py
+```
+
+Abrir http://localhost:8767. El cliente inicia tres procesos propios y usa datos en memoria para las pruebas locales. La vista permite seleccionar Local o Nube. Los botones de detener/reanudar solo controlan el proceso local creado por este script. La suspensión de nube se realiza desde Render. Ctrl+C termina los procesos de esta sesión.
+
 ## Pendiente
 
-Demostración de caída 502 en nube, capturas detalladas de cada respuesta para el Word y video de sustentación. La prueba local de caída 502 ya pasó, según la terminal compartida por Sergio.
+Grabar el video de sustentación de mínimo 10 minutos, con cámara encendida, y añadir su enlace accesible al Word.

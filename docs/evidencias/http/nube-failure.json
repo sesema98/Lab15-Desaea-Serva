@@ -1,0 +1,447 @@
+[
+  {
+    "name": "Login visitante",
+    "environment": "nube",
+    "method": "POST",
+    "url": "https://lab15-gateway-serva.onrender.com/gateway/auth/login",
+    "status": 200,
+    "reason": "OK",
+    "expected": 200,
+    "milliseconds": 49464,
+    "date": "2026-11-26T20:22:21-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "requestBody": {
+      "correo": "visitante@observatorios.test",
+      "clave": "[oculta]"
+    },
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:22:21 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "Server": "cloudflare"
+    },
+    "responseBody": {
+      "token": "[oculto]",
+      "expira": "2026-11-27T01:52:21.3144444Z"
+    }
+  },
+  {
+    "name": "Login coordinador",
+    "environment": "nube",
+    "method": "POST",
+    "url": "https://lab15-gateway-serva.onrender.com/gateway/auth/login",
+    "status": 200,
+    "reason": "OK",
+    "expected": 200,
+    "milliseconds": 12655,
+    "date": "2026-11-26T20:22:34-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "requestBody": {
+      "correo": "coordinador@observatorios.test",
+      "clave": "[oculta]"
+    },
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:22:34 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "Server": "cloudflare"
+    },
+    "responseBody": {
+      "token": "[oculto]",
+      "expira": "2026-11-27T01:52:34.3162841Z"
+    }
+  },
+  {
+    "name": "Consulta pública",
+    "environment": "nube",
+    "method": "GET",
+    "url": "https://lab15-gateway-serva.onrender.com/gateway/observatorios",
+    "status": 200,
+    "reason": "OK",
+    "expected": 200,
+    "milliseconds": 7193,
+    "date": "2026-11-26T20:22:41-05:00",
+    "requestHeaders": {
+      "Accept": "application/json"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:22:41 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "Server": "cloudflare"
+    },
+    "responseBody": [
+      {
+        "id": 1,
+        "nombre": "Cielo Andino",
+        "ciudad": "Huaraz",
+        "capacidad": 35,
+        "activo": true
+      },
+      {
+        "id": 3,
+        "nombre": "Horizonte Amazónico",
+        "ciudad": "Tarapoto",
+        "capacidad": 20,
+        "activo": false
+      },
+      {
+        "id": 2,
+        "nombre": "Mirador del Sur",
+        "ciudad": "Arequipa",
+        "capacidad": 25,
+        "activo": true
+      }
+    ]
+  },
+  {
+    "name": "Catálogo con JWT",
+    "environment": "nube",
+    "method": "GET",
+    "url": "https://lab15-gateway-serva.onrender.com/gateway/telescopios",
+    "status": 200,
+    "reason": "OK",
+    "expected": 200,
+    "milliseconds": 21609,
+    "date": "2026-11-26T20:23:02-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Authorization": "Bearer [oculto; JWT obtenido por login]"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:23:03 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "Server": "cloudflare"
+    },
+    "responseBody": [
+      {
+        "id": 1,
+        "nombre": "Andino 200",
+        "tipo": "Reflector",
+        "aperturaMilimetros": 200,
+        "ciudad": "Huaraz"
+      },
+      {
+        "id": 2,
+        "nombre": "Sur 150",
+        "tipo": "Refractor",
+        "aperturaMilimetros": 150,
+        "ciudad": "Arequipa"
+      },
+      {
+        "id": 3,
+        "nombre": "Amazónico 130",
+        "tipo": "Reflector",
+        "aperturaMilimetros": 130,
+        "ciudad": "Tarapoto"
+      }
+    ]
+  },
+  {
+    "name": "Detalle con el mismo JWT",
+    "environment": "nube",
+    "method": "GET",
+    "url": "https://lab15-gateway-serva.onrender.com/gateway/telescopios/1",
+    "status": 200,
+    "reason": "OK",
+    "expected": 200,
+    "milliseconds": 7220,
+    "date": "2026-11-26T20:23:10-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Authorization": "Bearer [oculto; JWT obtenido por login]"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:23:10 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "Server": "cloudflare"
+    },
+    "responseBody": {
+      "id": 1,
+      "nombre": "Andino 200",
+      "tipo": "Reflector",
+      "aperturaMilimetros": 200,
+      "ciudad": "Huaraz"
+    }
+  },
+  {
+    "name": "Sin token",
+    "environment": "nube",
+    "method": "GET",
+    "url": "https://lab15-gateway-serva.onrender.com/gateway/telescopios",
+    "status": 401,
+    "reason": "Unauthorized",
+    "expected": 401,
+    "milliseconds": 5775,
+    "date": "2026-11-26T20:23:15-05:00",
+    "requestHeaders": {
+      "Accept": "application/json"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:23:16 GMT",
+      "Content-Length": "0",
+      "Server": "cloudflare"
+    },
+    "responseBody": null
+  },
+  {
+    "name": "Protección directa del microservicio",
+    "environment": "nube",
+    "method": "GET",
+    "url": "https://lab15-telescopios-serva.onrender.com/api/telescopios",
+    "status": 401,
+    "reason": "Unauthorized",
+    "expected": 401,
+    "milliseconds": 5917,
+    "date": "2026-11-26T20:23:21-05:00",
+    "requestHeaders": {
+      "Accept": "application/json"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:23:22 GMT",
+      "Content-Length": "0",
+      "Server": "cloudflare",
+      "www-authenticate": "Bearer"
+    },
+    "responseBody": null
+  },
+  {
+    "name": "Visitante sin permiso de escritura",
+    "environment": "nube",
+    "method": "POST",
+    "url": "https://lab15-gateway-serva.onrender.com/gateway/observatorios",
+    "status": 403,
+    "reason": "Forbidden",
+    "expected": 403,
+    "milliseconds": 6279,
+    "date": "2026-11-26T20:23:28-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer [oculto; JWT obtenido por login]"
+    },
+    "requestBody": {
+      "nombre": "Prueba capturas 1795742601",
+      "ciudad": "Huancayo",
+      "capacidad": 25,
+      "activo": true
+    },
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:23:28 GMT",
+      "Content-Length": "0",
+      "Server": "cloudflare"
+    },
+    "responseBody": null
+  },
+  {
+    "name": "Recurso inexistente",
+    "environment": "nube",
+    "method": "GET",
+    "url": "https://lab15-gateway-serva.onrender.com/gateway/observatorios/2147483647",
+    "status": 404,
+    "reason": "Not Found",
+    "expected": 404,
+    "milliseconds": 6206,
+    "date": "2026-11-26T20:23:34-05:00",
+    "requestHeaders": {
+      "Accept": "application/json"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:23:34 GMT",
+      "Content-Type": "application/problem+json; charset=utf-8",
+      "Server": "cloudflare"
+    },
+    "responseBody": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+      "title": "Not Found",
+      "status": 404,
+      "traceId": "00-d695f69f8a8d70d7ca0fa0c817e6da3a-854cba34fdf6ca2a-00"
+    }
+  },
+  {
+    "name": "Creación como Coordinador",
+    "environment": "nube",
+    "method": "POST",
+    "url": "https://lab15-gateway-serva.onrender.com/gateway/observatorios",
+    "status": 201,
+    "reason": "Created",
+    "expected": 201,
+    "milliseconds": 7089,
+    "date": "2026-11-26T20:23:41-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer [oculto; JWT obtenido por login]"
+    },
+    "requestBody": {
+      "nombre": "Prueba capturas 1795742601",
+      "ciudad": "Huancayo",
+      "capacidad": 25,
+      "activo": true
+    },
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:23:41 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "location": "http://lab15-observatorios-serva.onrender.com/api/Observatorios/6",
+      "Server": "cloudflare"
+    },
+    "responseBody": {
+      "id": 6,
+      "nombre": "Prueba capturas 1795742601",
+      "ciudad": "Huancayo",
+      "capacidad": 25,
+      "activo": true
+    }
+  },
+  {
+    "name": "Actualización como Coordinador",
+    "environment": "nube",
+    "method": "PUT",
+    "url": "https://lab15-gateway-serva.onrender.com/gateway/observatorios/6",
+    "status": 204,
+    "reason": "No Content",
+    "expected": 204,
+    "milliseconds": 5852,
+    "date": "2026-11-26T20:23:47-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer [oculto; JWT obtenido por login]"
+    },
+    "requestBody": {
+      "nombre": "Prueba capturas 1795742601",
+      "ciudad": "Huancayo",
+      "capacidad": 30,
+      "activo": true
+    },
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:23:47 GMT",
+      "Server": "cloudflare"
+    },
+    "responseBody": null
+  },
+  {
+    "name": "Eliminación del registro temporal",
+    "environment": "nube",
+    "method": "DELETE",
+    "url": "https://lab15-gateway-serva.onrender.com/gateway/observatorios/6",
+    "status": 204,
+    "reason": "No Content",
+    "expected": 204,
+    "milliseconds": 6250,
+    "date": "2026-11-26T20:23:53-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Authorization": "Bearer [oculto; JWT obtenido por login]"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:23:53 GMT",
+      "Server": "cloudflare"
+    },
+    "responseBody": null
+  },
+  {
+    "name": "Login visitante",
+    "environment": "nube",
+    "method": "POST",
+    "url": "https://lab15-gateway-serva.onrender.com/gateway/auth/login",
+    "status": 200,
+    "reason": "OK",
+    "expected": 200,
+    "milliseconds": 9164,
+    "date": "2026-11-26T20:28:25-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "requestBody": {
+      "correo": "visitante@observatorios.test",
+      "clave": "[oculta]"
+    },
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:28:25 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "Server": "cloudflare"
+    },
+    "responseBody": {
+      "token": "[oculto]",
+      "expira": "2026-11-27T01:58:25.8192395Z"
+    }
+  },
+  {
+    "name": "Telescopios durante la caída",
+    "environment": "nube",
+    "method": "GET",
+    "url": "https://lab15-gateway-serva.onrender.com/gateway/telescopios",
+    "status": 502,
+    "reason": "Bad Gateway",
+    "expected": 502,
+    "milliseconds": 6144,
+    "date": "2026-11-26T20:28:31-05:00",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "Authorization": "Bearer [oculto; JWT obtenido por login]"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:28:32 GMT",
+      "Content-Type": "text/html; charset=utf-8",
+      "Server": "cloudflare",
+      "x-lab15-upstream-status": "503"
+    },
+    "responseBody": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Service Suspended</title>\n</head>\n<body>\nThis service has been suspended by its owner.\n</body>\n</html>\n"
+  },
+  {
+    "name": "Observatorios durante la caída",
+    "environment": "nube",
+    "method": "GET",
+    "url": "https://lab15-gateway-serva.onrender.com/gateway/observatorios",
+    "status": 200,
+    "reason": "OK",
+    "expected": 200,
+    "milliseconds": 5510,
+    "date": "2026-11-26T20:28:37-05:00",
+    "requestHeaders": {
+      "Accept": "application/json"
+    },
+    "requestBody": null,
+    "responseHeaders": {
+      "Date": "Fri, 27 Nov 2026 01:28:37 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "Server": "cloudflare"
+    },
+    "responseBody": [
+      {
+        "id": 1,
+        "nombre": "Cielo Andino",
+        "ciudad": "Huaraz",
+        "capacidad": 35,
+        "activo": true
+      },
+      {
+        "id": 3,
+        "nombre": "Horizonte Amazónico",
+        "ciudad": "Tarapoto",
+        "capacidad": 20,
+        "activo": false
+      },
+      {
+        "id": 2,
+        "nombre": "Mirador del Sur",
+        "ciudad": "Arequipa",
+        "capacidad": 25,
+        "activo": true
+      }
+    ]
+  }
+]
