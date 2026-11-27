@@ -88,7 +88,7 @@ class Handler(BaseHTTPRequestHandler):
   else:self.send_error(404)
  def do_POST(self):
   if self.path!='/execute':return self.send_error(404)
-  if self.headers.get('Origin') not in [None,'http://localhost:8767','http://127.0.0.1:8767']:return self.send_error(403)
+  if self.headers.get('Origin') not in [None,'http://localhost:8767','http://127.0.0.1:8767','http://localhost:8768','http://127.0.0.1:8768']:return self.send_error(403)
   try:
    p=json.loads(self.rfile.read(int(self.headers.get('Content-Length','0'))));env=p['environment'];assert env in ['local','nube']
    with lock:

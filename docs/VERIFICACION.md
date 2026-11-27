@@ -49,3 +49,13 @@ Abrir http://localhost:8767. El cliente inicia tres procesos propios y usa datos
 ## Pendiente
 
 Grabar el video de sustentación de mínimo 10 minutos, con cámara encendida, y añadir su enlace accesible al Word.
+
+## Cliente separado para las pruebas de nube
+
+Para iniciar las pruebas HTTPS sin lanzar procesos .NET locales:
+
+```bash
+python3 scripts/cliente_nube.py
+```
+
+Abrir http://localhost:8768. También se puede abrir scripts/abrir_nube.command desde Finder. Mantener la terminal abierta durante la grabación. Este cliente solo admite el entorno Nube y no tiene controles para detener procesos locales. La suspensión y reactivación del servicio publicado se realizan en Render.
