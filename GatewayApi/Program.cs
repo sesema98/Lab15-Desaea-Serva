@@ -27,7 +27,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
     };
 });
 builder.Services.AddAuthorization();
-builder.Services.AddOcelot(builder.Configuration);
+builder.Services.AddOcelot(builder.Configuration)
+    .AddDelegatingHandler<DownstreamUnavailableHandler>(true);
 var app = builder.Build();
 app.UseAuthentication();
 app.UseAuthorization();
